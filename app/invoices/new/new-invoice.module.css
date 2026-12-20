@@ -1,0 +1,137 @@
+.back {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.back:hover {
+  color: var(--ink);
+}
+
+.header {
+  margin-bottom: 24px;
+}
+.title {
+  margin: 0 0 6px;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Sections */
+.section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 24px 24px;
+  margin-bottom: 16px;
+}
+.sectionTitle {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+/* Line items */
+.line {
+  display: grid;
+  grid-template-columns: 3fr 0.9fr 1.4fr 1.4fr auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.lineHead {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 12px 0 8px;
+}
+.amountCol {
+  text-align: right;
+}
+.amount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.mobileLabel {
+  display: none;
+}
+
+/* Summary */
+.summary {
+  margin: 24px 0 0 auto;
+  max-width: 300px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.summaryTotal {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+  padding-bottom: 32px;
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 16px 16px 20px;
+  }
+  .lineHead {
+    display: none;
+  }
+  .line {
+    grid-template-columns: 1fr 1fr;
+    padding: 14px 0;
+    margin: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .line > :first-child {
+    grid-column: 1 / -1;
+  }
+  .amountCol {
+    text-align: left;
+  }
+  .mobileLabel {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .line > button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .actions {
+    flex-direction: column-reverse;
+  }
+  .actions > * {
+    text-align: center;
+  }
+}
